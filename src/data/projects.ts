@@ -37,7 +37,9 @@ export const projects: Project[] = [
       "Local marketplace for vendors and service providers, developed as a final-year project using the MERN stack.",
     tags: ["MERN Stack", "Final-Year Project"],
     featured: true,
-    liveUrl: "https://sheharbazar.shop/"
+    liveUrl: "https://sheharbazar.shop/",
+    imageUrl: "./projects/shehar-bazar 1.png",
+    imageAlt: "Shehar Bazar Screenshot"
   },
   {
     id: "school-management-system",
