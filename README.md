@@ -41,7 +41,7 @@ A responsive, production-ready personal portfolio built with **Next.js (App Rout
 All structured content lives under `src/data/` so you can update entries without modifying layout components:
 
 - **`src/data/profile.ts`** — Name, location, phone, email, social URLs, hero intro, and about summary.
-- **`src/data/fields.ts`** — Data-driven **Fields of Work** section. Each entry supports `id`, `title`, `description`, optional `skills`, optional `icon`, optional `status` (`"Current"`, `"Learning"`, `"Open to Work"`), and optional `order`.
+- **`src/data/fields.ts`** — Data-driven **Fields of Work** section. Each entry supports `id`, `title`, `description`, optional `tools`, optional `toolsLabel`, optional `icon`, optional `status` (`"Current"`, `"Experience"`, `"Worked With"`, `"Learning"`, `"Open to Work"`), and optional `order`.
 - **`src/data/skills.ts`** — Grouped technical skills (`Languages`, `Frontend`, `Backend and Databases`, `Tools`).
 - **`src/data/experience.ts`** — Internship entries and bullet points.
 - **`src/data/projects.ts`** — Project cards. Supports optional `liveUrl`, `repoUrl`, `imageUrl`, `imageAlt`, `featured`, and `badge`.

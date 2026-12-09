@@ -4,6 +4,7 @@ import {
   Film,
   Globe,
   Layers,
+  Palette,
   Shield,
   Sparkles,
   Terminal,
@@ -20,6 +21,7 @@ import { SectionHeader } from "./SectionHeader";
 const iconMap: Record<FieldIconName, LucideIcon> = {
   code: Code2,
   film: Film,
+  palette: Palette,
   shield: Shield,
   layers: Layers,
   terminal: Terminal,
@@ -29,13 +31,19 @@ const iconMap: Record<FieldIconName, LucideIcon> = {
 };
 
 const statusStyleMap: Record<FieldStatus, string> = {
-  Current:
-    "border-teal-400/35 bg-teal-500/15 text-teal-200",
-  Learning:
-    "border-violet-400/35 bg-violet-500/15 text-violet-200",
-  "Open to Work":
-    "border-sky-400/35 bg-sky-500/15 text-sky-200",
+  Current: "border-teal-400/35 bg-teal-500/15 text-teal-200",
+  Experience: "border-sky-400/35 bg-sky-500/15 text-sky-200",
+  "Worked With": "border-sky-400/35 bg-sky-500/15 text-sky-200",
+  Learning: "border-violet-400/35 bg-violet-500/15 text-violet-200",
+  "Open to Work": "border-emerald-400/35 bg-emerald-500/15 text-emerald-200",
 };
+
+function getDefaultToolsLabel(status?: FieldStatus): string {
+  if (status === "Learning") {
+    return "Exploring / Planned Areas";
+  }
+  return "Tools & Technologies Used";
+}
 
 export function FieldsSection() {
   const fields = getSortedFieldsOfWork();
@@ -46,8 +54,8 @@ export function FieldsSection() {
         <SectionHeader
           index="02"
           eyebrow="Fields of Work"
-          title="What I Do & Areas I’m Exploring"
-          description="My active engineering focus alongside creative and technical disciplines I plan to learn next."
+          title="What I Do & Practical Experience"
+          description="Full-stack software engineering as my primary focus, alongside hands-on experience in video editing and graphic design."
         />
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -57,6 +65,10 @@ export function FieldsSection() {
               ? statusStyleMap[field.status]
               : "border-slate-400/30 bg-slate-500/15 text-slate-200";
             const isCurrent = field.status === "Current";
+            const isLearning = field.status === "Learning";
+            const toolList = field.tools ?? field.skills ?? [];
+            const toolsHeading =
+              field.toolsLabel ?? getDefaultToolsLabel(field.status);
 
             return (
               <Reveal key={field.id} delay={idx * 0.06} className="h-full">
@@ -70,8 +82,10 @@ export function FieldsSection() {
                       <div
                         className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${
                           isCurrent
-                            ? "border-sky-400/35 bg-sky-500/15 text-sky-300"
-                            : "border-violet-400/25 bg-violet-500/10 text-violet-300"
+                            ? "border-teal-400/35 bg-teal-500/15 text-teal-300"
+                            : isLearning
+                              ? "border-violet-400/25 bg-violet-500/10 text-violet-300"
+                              : "border-sky-400/30 bg-sky-500/10 text-sky-300"
                         }`}
                       >
                         <Icon className="h-5 w-5" aria-hidden="true" />
@@ -95,20 +109,25 @@ export function FieldsSection() {
                     </p>
                   </div>
 
-                  {field.skills && field.skills.length > 0 ? (
-                    <ul
-                      aria-label={`${field.title} technologies`}
-                      className="mt-6 flex flex-wrap gap-2 border-t border-white/10 pt-4"
-                    >
-                      {field.skills.map((skill) => (
-                        <li
-                          key={skill}
-                          className="rounded-md border border-white/10 bg-slate-950/65 px-2.5 py-1 font-mono text-xs text-slate-200"
-                        >
-                          {skill}
-                        </li>
-                      ))}
-                    </ul>
+                  {toolList.length > 0 ? (
+                    <div className="mt-6 border-t border-white/10 pt-4">
+                      <p className="mb-2.5 font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                        {toolsHeading}
+                      </p>
+                      <ul
+                        aria-label={`${field.title} — ${toolsHeading}`}
+                        className="flex flex-wrap gap-2"
+                      >
+                        {toolList.map((tool) => (
+                          <li
+                            key={tool}
+                            className="rounded-md border border-white/10 bg-slate-950/65 px-2.5 py-1 font-mono text-xs text-slate-200"
+                          >
+                            {tool}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   ) : null}
                 </article>
               </Reveal>
